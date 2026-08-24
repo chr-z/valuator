@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valuator — Value Assessment</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <header>
+    <h1 data-i18n="hero.title">Valuator</h1>
+    <p data-i18n="hero.subtitle">Valuator — Value Assessment</p>
+    <select id="lang-select" data-i18n-select></select>
+    <select id="currency-select">
+      <option value="USD|en-US">USD</option>
+      <option value="BRL|pt-BR">BRL</option>
+      <option value="EUR|de-DE">EUR</option>
+      <option value="GBP|en-GB">GBP</option>
+    </select>
+  </header>
+
+  <main>
+    <section id="rateproposal" data-tab="rateproposal">
+      <h2 data-i18n="tabs.rateproposal">Rate proposal</h2>
+      <form id="form-rateproposal">
+        <div>
+          <label data-i18n="vr.materials">Materials cost per unit</label>
+          <input type="number" id="vr-materials" step="0.01" min="0">
+        </div>
+        <div>
+          <label data-i18n="vr.laborHours">Hours per unit</label>
+          <input type="number" id="vr-laborHours" step="0.01" min="0" required>
+        </div>
+        <div>
+          <label data-i18n="vr.hourlyRate">Proposed hourly rate</label>
+          <input type="number" id="vr-hourlyRate" step="0.01" min="0" required>
+        </div>
+        <div>
+          <label data-i18n="vr.overheadPct">Overhead %</label>
+          <input type="number" id="vr-overheadPct" step="0.01" min="0" max="100" value="20">
+        </div>
+        <div>
+          <label data-i18n="vr.desiredMarginPct">Desired margin %</label>
+          <input type="number" id="vr-desiredMarginPct" step="0.01" min="0" max="100" value="30">
+        </div>
+        <button type="submit" data-calc>Calculate rate</button>
+      </form>
+      <div id="vr-result" hidden>
+        <p>Production cost: <span data-i18n="vr.r.production"></span>: <strong><span id="vr-r-production"></span></strong></p>
+        <p>Total cost: <span data-i18n="vr.r.totalCost"></span>: <strong><span id="vr-r-totalcost"></span></strong></p>
+        <p>Suggested price: <span data-i18n="vr.r.price"></span>: <strong><span id="vr-r-price"></span></strong></p>
+        <p>Profit / unit: <span data-i18n="vr.r.profit"></span>: <strong><span id="vr-r-profit"></span></strong></p>
+        <p>Category: <span data-i18n="vr.r.category"></span>: <strong><span id="vr-r-category"></span></strong></p>
+      </div>
+      <div id="vr-error" class="error" hidden></div>
+    </section>
+
+    <section id="minrate" data-tab="minrate" hidden>
+      <h2 data-i18n="tabs.minrate">Min rate for target</h2>
+      <form id="form-minrate">
+        <div>
+          <label data-i18n="mr.targetMonthly">Target monthly income</label>
+          <input type="number" id="mr-targetMonthly" step="10" min="0" required>
+        </div>
+        <div>
+          <label data-i18n="mr.hoursPerWeek">Hours per week</label>
+          <input type="number" id="mr-hoursPerWeek" step="1" min="1" required>
+        </div>
+        <button type="submit">Calculate minimum rate</button>
+      </form>
+      <div id="mr-result" hidden>
+        <p>Minimum hourly rate: <span data-i18n="mr.r.hourly"></span>: <strong><span id="mr-r-hourly"></span></strong></p>
+        <p>Effective rate: <span data-i18n="mr.r.effective"></span>: <strong><span id="mr-r-effective"></span></strong></p>
+        <p>Estimated monthly: <span data-i18n="mr.r.monthly"></span>: <strong><span id="mr-r-monthly"></span></strong></p>
+      </div>
+      <div id="mr-error" class="error" hidden></div>
+    </section>
+
+    <section id="psych" data-tab="psych" hidden>
+      <h2 data-i18n="tabs.psych">Psychological pricing</h2>
+      <form id="form-psych">
+        <div>
+          <label data-i18n="p.price">Original price</label>
+          <input type="number" id="p-price" step="0.01" min="0" required>
+        </div>
+        <div>
+          <label data-i18n="p.mode">Charm ending mode</label>
+          <select id="p-mode">
+            <option value="charm">Charm (.90/.95/.99)</option>
+            <option value="round">Round up</option>
+          </select>
+        </div>
+        <button type="submit">Apply</button>
+      </form>
+      <div id="p-result" hidden></div>
+      <div id="p-error" class="error" hidden></div>
+    </section>
+  </main>
+
+  <footer>
+    <div data-i18n="footer.tag">Private by design — no account, no server, no tracking.</div>
+    <a data-i18n="footer.source">source</a>
+  </footer>
+
+  <script type="module" src="js/i18n.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/core.js"></script>
+</body>
+</html>

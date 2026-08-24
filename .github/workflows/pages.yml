@@ -1,0 +1,15 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-pages@v5
+      - name: Setup Pages
+        uses: actions/setup-pages@latest

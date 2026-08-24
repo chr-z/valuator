@@ -1,0 +1,6 @@
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="512" height="256" viewBox="0 0 512 256" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="256" fill="#0b1220"/>
+  <text x="256" y="160" font-size="180" text-anchor="middle" fill="#0f766e">Valuator</text>
+  <text x="256" y="200" font-size="60" text-anchor="middle" fill="#fff">Value Assessment</text>
+</svg>
