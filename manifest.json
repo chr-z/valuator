@@ -1,18 +1,16 @@
 {
-  "name": "Valuator — Value assessment for freelancers",
+  "name": "Valuator — Value assessment & rate negotiation for freelancers",
   "short_name": "Valuator",
-  "description": "Value assessment & rate negotiation calculator. Free, private, offline-first.",
-  "start_url": "./index.html?utm_source=pwa",
-  "scope": "./",
+  "description": "Cost floor, margin pricing, value anchors and charm endings — a rate coach for freelancers and makers. Offline-first PWA, zero dependencies, no signup.",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#0f766e",
+  "background_color": "#faf9fc",
+  "theme_color": "#7c3aed",
+  "lang": "en",
+  "dir": "ltr",
   "icons": [
-    {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230f766e'/%3E%3Ctext x='256' y='340' font-size='260' text-anchor='middle' fill='%23fff' font-family='Arial'%3E$%3C/text%3E%3C/svg%3E",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
+    { "src": "./assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "categories": ["business", "finance", "productivity"],
+  "prefer_related_applications": false
 }

@@ -1,10 +1,11 @@
 {
   "name": "valuator",
   "version": "1.0.0",
-  "description": "Value assessment & rate negotiation calculator for freelancers & makers. 100% static, zero runtime dependencies.",
   "private": true,
+  "description": "Value assessment & rate negotiation for freelancers — offline-first PWA, zero dependencies.",
+  "type": "module",
   "scripts": {
-    "test": "node --test tests/"
+    "test": "node --test tests/*.test.js"
   },
   "engines": {
     "node": ">=18"

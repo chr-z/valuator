@@ -1,110 +1,186 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Valuator — Value Assessment</title>
+  <title>Valuator — Value assessment & rate negotiation for freelancers</title>
+  <meta name="description" content="Cost floor, margin pricing, value anchors and charm endings. A rate coach for freelancers and makers — offline-first, no account, no tracking.">
+  <meta name="theme-color" content="#7c3aed">
   <link rel="stylesheet" href="css/style.css">
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
 </head>
 <body>
-  <header>
-    <h1 data-i18n="hero.title">Valuator</h1>
-    <p data-i18n="hero.subtitle">Valuator — Value Assessment</p>
-    <select id="lang-select" data-i18n-select></select>
-    <select id="currency-select">
-      <option value="USD|en-US">USD</option>
-      <option value="BRL|pt-BR">BRL</option>
-      <option value="EUR|de-DE">EUR</option>
-      <option value="GBP|en-GB">GBP</option>
-    </select>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/icons/icon.svg" alt="" width="28" height="28" aria-hidden="true">
+      <div>
+        <strong data-i18n="brand.name">Valuator</strong>
+        <span class="tagline" data-i18n="brand.tagline">Price with confidence.</span>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="visually-hidden" for="currency-select" data-i18n="nav.currency">Currency</label>
+      <select id="currency-select" title="Currency">
+        <option value="USD|en-US">USD $</option>
+        <option value="EUR|de-DE">EUR €</option>
+        <option value="GBP|en-GB">GBP £</option>
+        <option value="BRL|pt-BR">BRL R$</option>
+        <option value="JPY|ja-JP">JPY ¥</option>
+      </select>
+      <label class="visually-hidden" for="lang-select" data-i18n="nav.language">Language</label>
+      <select id="lang-select" title="Language"></select>
+    </div>
   </header>
 
-  <main>
-    <section id="rateproposal" data-tab="rateproposal">
-      <h2 data-i18n="tabs.rateproposal">Rate proposal</h2>
-      <form id="form-rateproposal">
-        <div>
-          <label data-i18n="vr.materials">Materials cost per unit</label>
-          <input type="number" id="vr-materials" step="0.01" min="0">
-        </div>
-        <div>
-          <label data-i18n="vr.laborHours">Hours per unit</label>
-          <input type="number" id="vr-laborHours" step="0.01" min="0" required>
-        </div>
-        <div>
-          <label data-i18n="vr.hourlyRate">Proposed hourly rate</label>
-          <input type="number" id="vr-hourlyRate" step="0.01" min="0" required>
-        </div>
-        <div>
-          <label data-i18n="vr.overheadPct">Overhead %</label>
-          <input type="number" id="vr-overheadPct" step="0.01" min="0" max="100" value="20">
-        </div>
-        <div>
-          <label data-i18n="vr.desiredMarginPct">Desired margin %</label>
-          <input type="number" id="vr-desiredMarginPct" step="0.01" min="0" max="100" value="30">
-        </div>
-        <button type="submit" data-calc>Calculate rate</button>
-      </form>
-      <div id="vr-result" hidden>
-        <p>Production cost: <span data-i18n="vr.r.production"></span>: <strong><span id="vr-r-production"></span></strong></p>
-        <p>Total cost: <span data-i18n="vr.r.totalCost"></span>: <strong><span id="vr-r-totalcost"></span></strong></p>
-        <p>Suggested price: <span data-i18n="vr.r.price"></span>: <strong><span id="vr-r-price"></span></strong></p>
-        <p>Profit / unit: <span data-i18n="vr.r.profit"></span>: <strong><span id="vr-r-profit"></span></strong></p>
-        <p>Category: <span data-i18n="vr.r.category"></span>: <strong><span id="vr-r-category"></span></strong></p>
-      </div>
-      <div id="vr-error" class="error" hidden></div>
+  <main id="main">
+    <section class="hero card">
+      <h1 data-i18n="hero.title">Know your number before they name one.</h1>
+      <p data-i18n="hero.subtitle">Cost floor, margin pricing, value anchors and charm endings — a rate coach for freelancers and makers.</p>
+      <button id="btn-demo" class="btn ghost" type="button" data-i18n="hero.demo">Load example</button>
     </section>
 
-    <section id="minrate" data-tab="minrate" hidden>
-      <h2 data-i18n="tabs.minrate">Min rate for target</h2>
-      <form id="form-minrate">
-        <div>
-          <label data-i18n="mr.targetMonthly">Target monthly income</label>
-          <input type="number" id="mr-targetMonthly" step="10" min="0" required>
-        </div>
-        <div>
-          <label data-i18n="mr.hoursPerWeek">Hours per week</label>
-          <input type="number" id="mr-hoursPerWeek" step="1" min="1" required>
-        </div>
-        <button type="submit">Calculate minimum rate</button>
-      </form>
-      <div id="mr-result" hidden>
-        <p>Minimum hourly rate: <span data-i18n="mr.r.hourly"></span>: <strong><span id="mr-r-hourly"></span></strong></p>
-        <p>Effective rate: <span data-i18n="mr.r.effective"></span>: <strong><span id="mr-r-effective"></span></strong></p>
-        <p>Estimated monthly: <span data-i18n="mr.r.monthly"></span>: <strong><span id="mr-r-monthly"></span></strong></p>
-      </div>
-      <div id="mr-error" class="error" hidden></div>
-    </section>
+    <nav class="tabs" role="tablist" aria-label="Tools">
+      <button class="tab active" role="tab" data-tab="floor" aria-selected="true" data-i18n="tabs.floor">Cost floor &amp; price</button>
+      <button class="tab" role="tab" data-tab="target" aria-selected="false" data-i18n="tabs.target">Target income</button>
+      <button class="tab" role="tab" data-tab="anchor" aria-selected="false" data-i18n="tabs.anchor">Value anchor</button>
+    </nav>
 
-    <section id="psych" data-tab="psych" hidden>
-      <h2 data-i18n="tabs.psych">Psychological pricing</h2>
-      <form id="form-psych">
-        <div>
-          <label data-i18n="p.price">Original price</label>
-          <input type="number" id="p-price" step="0.01" min="0" required>
+    <!-- ===== Cost floor & price ===== -->
+    <section id="panel-floor" class="card panel" role="tabpanel">
+      <h2 data-i18n="floor.heading">What's the least you can charge?</h2>
+      <form id="form-floor" class="grid-form">
+        <div class="field">
+          <label for="fl-materials" data-i18n="floor.materials">Materials / direct costs</label>
+          <input type="number" id="fl-materials" step="0.01" min="0" placeholder="10.00">
         </div>
-        <div>
-          <label data-i18n="p.mode">Charm ending mode</label>
-          <select id="p-mode">
-            <option value="charm">Charm (.90/.95/.99)</option>
-            <option value="round">Round up</option>
+        <div class="field">
+          <label for="fl-minutes" data-i18n="floor.minutes">Time per unit (minutes)</label>
+          <input type="number" id="fl-minutes" step="1" min="0" required>
+        </div>
+        <div class="field">
+          <label for="fl-rate" data-i18n="floor.rate">Your hourly rate</label>
+          <input type="number" id="fl-rate" step="0.01" min="0" required>
+        </div>
+        <div class="field">
+          <label for="fl-overhead" data-i18n="floor.overhead">Overhead %</label>
+          <input type="number" id="fl-overhead" step="0.5" min="0" max="100" value="15">
+        </div>
+        <div class="field">
+          <label for="fl-margin" data-i18n="floor.margin">Desired margin % (on price)</label>
+          <input type="number" id="fl-margin" step="0.5" min="0" max="99.5" value="40">
+        </div>
+        <div class="field actions">
+          <button type="submit" class="btn primary" data-i18n="floor.calc">Calculate price</button>
+          <button type="button" id="fl-save" class="btn ghost" data-i18n="saved.save">Save scenario</button>
+        </div>
+      </form>
+      <div id="fl-result" class="result" hidden>
+        <dl class="stats">
+          <div><dt data-i18n="floor.labor">Labour</dt><dd id="fl-r-labor"></dd></div>
+          <div><dt data-i18n="floor.overheadAmt">Overhead</dt><dd id="fl-r-overhead"></dd></div>
+          <div><dt data-i18n="floor.production">Production cost</dt><dd id="fl-r-production"></dd></div>
+          <div><dt data-i18n="floor.floor">Break-even floor</dt><dd id="fl-r-floor"></dd></div>
+          <div class="highlight"><dt data-i18n="floor.price">Suggested price</dt><dd id="fl-r-price"></dd></div>
+          <div><dt data-i18n="floor.profit">Profit per sale</dt><dd id="fl-r-profit"></dd></div>
+        </dl>
+        <p class="verdict"><span id="fl-verdict-chip" class="chip"></span> <span id="fl-verdict-text"></span></p>
+        <div class="field narrow">
+          <label for="fl-charm" data-i18n="floor.charm">Charm ending</label>
+          <select id="fl-charm">
+            <option value="down" data-i18n="floor.charmDown">Charm (.90/.95/.99)</option>
+            <option value="up" data-i18n="floor.charmUp">Round up to next unit</option>
           </select>
         </div>
-        <button type="submit">Apply</button>
+        <p class="charm-line"><span data-i18n="floor.charm">Charm ending</span>: <strong id="fl-charm-price"></strong></p>
+      </div>
+      <p id="fl-error" class="error" hidden></p>
+    </section>
+
+    <!-- ===== Target income ===== -->
+    <section id="panel-target" class="card panel" role="tabpanel" hidden>
+      <h2 data-i18n="target.heading">What rate gets you there?</h2>
+      <form id="form-target" class="grid-form">
+        <div class="field">
+          <label for="tg-income" data-i18n="target.income">Monthly take-home target</label>
+          <input type="number" id="tg-income" step="10" min="0" required>
+        </div>
+        <div class="field">
+          <label for="tg-hours" data-i18n="target.hoursWeek">Billable hours / week</label>
+          <input type="number" id="tg-hours" step="1" min="1" max="80" required>
+        </div>
+        <div class="field">
+          <label for="tg-overhead" data-i18n="target.overhead">Overhead % on labour</label>
+          <input type="number" id="tg-overhead" step="0.5" min="0" max="100" value="20">
+        </div>
+        <div class="field actions">
+          <button type="submit" class="btn primary" data-i18n="target.calc">Find my minimum rate</button>
+          <button type="button" id="tg-save" class="btn ghost" data-i18n="saved.save">Save scenario</button>
+        </div>
       </form>
-      <div id="p-result" hidden></div>
-      <div id="p-error" class="error" hidden></div>
+      <div id="tg-result" class="result" hidden>
+        <dl class="stats">
+          <div class="highlight"><dt data-i18n="target.rate">Minimum hourly rate</dt><dd id="tg-r-rate"></dd></div>
+          <div><dt data-i18n="target.hoursMonth">Hours / month</dt><dd id="tg-r-hours"></dd></div>
+        </dl>
+        <p class="hint" data-i18n="target.note"></p>
+      </div>
+      <p id="tg-error" class="error" hidden></p>
+    </section>
+
+    <!-- ===== Value anchor ===== -->
+    <section id="panel-anchor" class="card panel" role="tabpanel" hidden>
+      <h2 data-i18n="anchor.heading">Anchor on value, not hours</h2>
+      <form id="form-anchor" class="grid-form">
+        <div class="field">
+          <label for="an-median" data-i18n="anchor.median">Median market price</label>
+          <input type="number" id="an-median" step="0.01" min="0" required>
+        </div>
+        <div class="field">
+          <label for="an-mult" data-i18n="anchor.multiplier">Perceived-value multiplier</label>
+          <input type="number" id="an-mult" step="0.1" min="0.1" value="2" required>
+        </div>
+        <div class="field actions">
+          <button type="submit" class="btn primary" data-i18n="anchor.calc">Compute anchor</button>
+          <button type="button" id="an-save" class="btn ghost" data-i18n="saved.save">Save scenario</button>
+        </div>
+      </form>
+      <div id="an-result" class="result" hidden>
+        <dl class="stats">
+          <div class="highlight"><dt data-i18n="anchor.result">Value-anchored price</dt><dd id="an-r-anchor"></dd></div>
+        </dl>
+        <p class="hint" data-i18n="anchor.hint"></p>
+      </div>
+      <p id="an-error" class="error" hidden></p>
+    </section>
+
+    <!-- ===== Saved scenarios ===== -->
+    <section class="card">
+      <div class="saved-head">
+        <h2 data-i18n="saved.title">Saved scenarios</h2>
+        <div class="row-gap">
+          <button id="btn-export" class="btn ghost small" type="button" data-i18n="saved.export">Export JSON</button>
+          <button id="btn-import" class="btn ghost small" type="button" data-i18n="saved.import">Import JSON</button>
+          <input type="file" id="file-import" accept="application/json,.json" class="visually-hidden">
+        </div>
+      </div>
+      <ul id="saved-list" class="saved-list"></ul>
+      <p id="saved-empty" class="hint" data-i18n="saved.empty"></p>
     </section>
   </main>
 
-  <footer>
-    <div data-i18n="footer.tag">Private by design — no account, no server, no tracking.</div>
-    <a data-i18n="footer.source">source</a>
+  <footer class="footer">
+    <span data-i18n="footer.privacy">Private by design — no account, no server, no tracking.</span>
+    <span>
+      <span data-i18n="footer.built">Built by</span>
+      <a href="https://github.com/chr-z" target="_blank" rel="noopener">@chr-z</a> ·
+      <a href="https://github.com/chr-z/valuator" target="_blank" rel="noopener" data-i18n="footer.source">Source</a>
+    </span>
   </footer>
 
-  <script type="module" src="js/i18n.js"></script>
+  <dialog id="toast" class="toast"><span id="toast-msg"></span></dialog>
+
   <script type="module" src="js/app.js"></script>
-  <script type="module" src="js/core.js"></script>
 </body>
 </html>

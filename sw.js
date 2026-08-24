@@ -1,47 +1,24 @@
-// Valuator service worker — offline-first, cache-versioned.
-const CACHE_NAME = 'valuator-v2';
-const PRECACHE_URLS = [
-  './',
-  './index.html',
-  './js/core.js',
-  './js/app.js',
-  './js/i18n.js',
-  './locales/en.json',
-  './locales/pt-BR.json',
-  './manifest.json'
-];
+const CACHE = 'valuator-v1';
+const ASSETS = ['./', './index.html', './css/style.css', './js/app.js', './js/logic.js', './locales/en.json', './locales/pt-BR.json', './manifest.json', './assets/icons/icon.svg'];
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
-      .then(() => self.skipWaiting())
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
   );
 });
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((names) => Promise.all(names.filter((n) => n !== CACHE_NAME).map((n) => caches.delete(n))))
-      .then(() => self.clients.claim())
-  );
-});
-
-// Offline-first: serve from cache, refresh in background when online.
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const fetchPromise = fetch(event.request)
-        .then((response) => {
-          if (response && response.status === 200 && new URL(event.request.url).origin === location.origin) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || fetchPromise;
-    })
+// Offline-first: serve from cache, refresh in background, fall back to index.html
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(
+    caches.match(e.request, { ignoreSearch: false }).then((hit) => hit || fetch(e.request).then((res) => {
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+      return res;
+    }).catch(() => caches.match('./index.html')))
   );
 });

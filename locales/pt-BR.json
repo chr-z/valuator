@@ -1,45 +1,80 @@
 {
-  "hero.title": "Avalie o valor do seu trabalho",
-  "hero.subtitle": "Dois métodos de avaliação, resultado na hora, sem cadastro — seus números nunca saem deste dispositivo.",
-  "tabs.rateproposal": "Proposta de taxa",
-  "tabs.minrate": "Mínima taxa para meta",
-  "tabs.psych": "Preço psicológico",
-  "vr.materials": "Custo de materiais por unidade (opcional, 0 para serviço-only)",
-  "vr.laborHours": "Horas por unidade",
-  "vr.hourlyRate": "Hora proposta",
-  "vr.overheadPct": "Custos indiretos % (sobre custo de produção)",
-  "vr.desiredMarginPct": "Margem de lucro % no preço",
-  "vr.calc": "Calcular taxa",
-  "vr.r.production": "Custo de produção",
-  "vr.r.totalCost": "Custo total",
-  "vr.r.price": "Preço sugerido",
-  "vr.r.profit": "Lucro / unidade",
-  "vr.r.category": "Categoria",
-  "vr.err.required": "Por favor, preencha todos os campos obrigatórios.",
-  "vr.err.noResult": "Essa combinação não produz resultado — confira os números.",
-  "vr.save": "Salvar cenário",
-  "mr.targetMonthly": "Renda mensal desejada (após imposto/profit)",
-  "mr.hoursPerWeek": "Horas por semana",
-  "mr.calc": "Calcular taxa mínima",
-  "mr.r.hourly": "Taxa horária mínima",
-  "mr.r.effective": "Taxa efetiva",
-  "mr.r.monthly": "Mensal estimado",
-  "mr.err.required": "Por favor, preencha todos os campos obrigatórios.",
-  "mr.err.noResult": "Essa combinação não produz resultado — confira os números.",
-  "p.price": "Preço original",
-  "p.mode": "Modo charm",
-  "p.charm": "Preço charm",
-  "p.round": "Arredondar",
-  "p.err.required": "Por favor, insira um preço válido.",
-  "p.r.round": "Preço arredondado",
-  "saved.title": "Cenários salvos",
-  "saved.export": "Exportar JSON",
-  "saved.import": "Importar JSON",
-  "saved.clear": "Limpar tudo",
-  "saved.empty": "Nada salvo ainda — faça um cálculo e toque em “Salvar cenário”.",
-  "saved.delete": "Excluir",
-  "err.required": "Por favor, preencha todos os campos obrigatórios.",
-  "err.noResult": "Essa combinação não produz resultado — confira os números.",
-  "footer.tag": "Privado por design — sem conta, sem servidor, sem rastreamento.",
-  "footer.source": "código-fonte"
+  "nav": { "language": "Idioma", "currency": "Moeda" },
+  "brand": {
+    "name": "Valuator",
+    "tagline": "Precifique com confiança."
+  },
+  "hero": {
+    "title": "Saiba seu número antes de nomearem um.",
+    "subtitle": "Piso de custo, preço por margem, âncoras de valor e terminações charme — um coach de precificação para freelancers e makers. Tudo fica no seu aparelho.",
+    "demo": "Carregar exemplo"
+  },
+  "tabs": {
+    "floor": "Piso de custo & preço",
+    "target": "Meta de renda",
+    "anchor": "Âncora de valor"
+  },
+  "floor": {
+    "heading": "Quanto é o mínimo que você pode cobrar?",
+    "materials": "Materiais / custos diretos",
+    "minutes": "Tempo por unidade (minutos)",
+    "rate": "Sua hora",
+    "overhead": "Overhead %",
+    "margin": "Margem desejada % (sobre o preço)",
+    "calc": "Calcular preço",
+    "labor": "Mão de obra",
+    "production": "Custo de produção",
+    "overheadAmt": "Overhead",
+    "floor": "Piso de equilíbrio",
+    "price": "Preço sugerido",
+    "profit": "Lucro por venda",
+    "verdict": {
+      "low": "Apertado — considere subir a margem.",
+      "fair": "Margem razoável.",
+      "healthy": "Margem saudável. Pode vender.",
+      "bad": "Abaixo do custo — nunca cotar esse valor."
+    },
+    "charm": "Terminação charme",
+    "charmDown": "Charme (.90/.95/.99)",
+    "charmUp": "Arredondar pra cima"
+  },
+  "target": {
+    "heading": "Que hora te leva lá?",
+    "income": "Meta mensal líquida",
+    "hoursWeek": "Horas faturáveis / semana",
+    "overhead": "Overhead % sobre mão de obra",
+    "calc": "Descobrir minha hora mínima",
+    "rate": "Hora mínima",
+    "hoursMonth": "Horas / mês",
+    "note": "Baseado em teto: cada hora faturada carrega sua fatia do overhead."
+  },
+  "anchor": {
+    "heading": "Ancore em valor, não em horas",
+    "median": "Preço mediano de mercado",
+    "multiplier": "Multiplicador de valor percebido",
+    "calc": "Calcular âncora",
+    "result": "Preço ancorado em valor",
+    "hint": "1× = paridade de mercado · 2–3× = posicionamento premium"
+  },
+  "saved": {
+    "title": "Cenários salvos",
+    "empty": "Nada salvo ainda — rode um cálculo e clique em salvar.",
+    "save": "Salvar cenário",
+    "delete": "Excluir",
+    "export": "Exportar JSON",
+    "import": "Importar JSON"
+  },
+  "err": {
+    "required": "Preencha os campos obrigatórios.",
+    "noResult": "Esses números não fecham — confira os valores."
+  },
+  "footer": {
+    "privacy": "Privado por design — sem conta, sem servidor, sem rastreamento.",
+    "source": "Código",
+    "built": "Feito por"
+  },
+  "lang": {
+    "en": "English",
+    "pt-BR": "Português (BR)"
+  }
 }

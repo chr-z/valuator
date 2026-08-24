@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -15,20 +14,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run business-logic tests (zero dependencies)
+      - name: Run tests
         run: node --test tests/*.test.js
-      - name: Guard — no secrets committed
+      - name: Secret scan (no private keys committed)
         run: |
-          ! grep -rniE '(api[_-]?key|secret|password)\s*[:=]' js/ locales/ *.json 2>/dev/null || true
-          echo "ok: no secrets found"
-
-  pages:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-      - name: Enable GitHub Pages
-        uses: actions/setup-pages@v5
-      - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v4
+          ! grep -rInE '(BEGIN (RSA|EC|OPENSSH) PRIVATE KEY|ghp_[A-Za-z0-9]{36}|sk-[A-Za-z0-9]{20,})' . --exclude-dir=.git \
+            || (echo 'potential secret found' && exit 1)
+      - name: Validate JSON assets
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('manifest.json','utf8')); console.log('manifest ok')"
+          node -e "const en=require('fs').readFileSync('locales/en.json','utf8'); const pt=require('fs').readFileSync('locales/pt-BR.json','utf8'); const f=(o,p='')=>Object.entries(o).flatMap(([k,v])=>typeof v==='object'?f(v,p+k+'.'):[p+k]); const a=f(JSON.parse(en)).sort().join(); const b=f(JSON.parse(pt)).sort().join(); if(a!==b){console.error('locale key mismatch'); process.exit(1)} console.log('locales ok')"

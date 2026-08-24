@@ -1,45 +1,80 @@
 {
-  "hero.title": "Assess the value of your work",
-  "hero.subtitle": "Two assessment methods, instant results, zero signup — your numbers never leave this device.",
-  "tabs.rateproposal": "Rate proposal",
-  "tabs.minrate": "Min rate for target",
-  "tabs.psych": "Psychological pricing",
-  "vr.materials": "Materials cost per unit (optional, 0 for service-only)",
-  "vr.laborHours": "Hours per unit",
-  "vr.hourlyRate": "Proposed hourly rate",
-  "vr.overheadPct": "Overhead % (of production cost)",
-  "vr.desiredMarginPct": "Desired margin % on price",
-  "vr.calc": "Calculate rate",
-  "vr.r.production": "Production cost",
-  "vr.r.totalCost": "Total cost",
-  "vr.r.price": "Suggested price",
-  "vr.r.profit": "Profit / unit",
-  "vr.r.category": "Category",
-  "vr.err.required": "Please fill in every required field.",
-  "vr.err.noResult": "This combination produces no result — check your numbers.",
-  "vr.save": "Save scenario",
-  "mr.targetMonthly": "Target monthly income (after tax/profit)",
-  "mr.hoursPerWeek": "Hours per week",
-  "mr.calc": "Calculate minimum rate",
-  "mr.r.hourly": "Minimum hourly rate",
-  "mr.r.effective": "Effective rate",
-  "mr.r.monthly": "Estimated monthly",
-  "mr.err.required": "Please fill in every required field.",
-  "mr.err.noResult": "This combination produces no result — check your numbers.",
-  "p.price": "Original price",
-  "p.mode": "Charm ending mode",
-  "p.charm": "Charm pricing",
-  "p.round": "Round up",
-  "p.err.required": "Please enter a valid price.",
-  "p.r.round": "Rounded price",
-  "saved.title": "Saved scenarios",
-  "saved.export": "Export JSON",
-  "saved.import": "Import JSON",
-  "saved.clear": "Clear all",
-  "saved.empty": "Nothing saved yet — run a calculation and hit “Save scenario”.",
-  "saved.delete": "Delete",
-  "err.required": "Please fill in every required field.",
-  "err.noResult": "This combination produces no result — check your numbers.",
-  "footer.tag": "Private by design — no account, no server, no tracking.",
-  "footer.source": "source"
+  "nav": { "language": "Language", "currency": "Currency" },
+  "brand": {
+    "name": "Valuator",
+    "tagline": "Price with confidence."
+  },
+  "hero": {
+    "title": "Know your number before they name one.",
+    "subtitle": "Cost floor, margin pricing, value anchors and charm endings — a rate coach for freelancers and makers. Everything stays on your device.",
+    "demo": "Load example"
+  },
+  "tabs": {
+    "floor": "Cost floor & price",
+    "target": "Target income",
+    "anchor": "Value anchor"
+  },
+  "floor": {
+    "heading": "What's the least you can charge?",
+    "materials": "Materials / direct costs",
+    "minutes": "Time per unit (minutes)",
+    "rate": "Your hourly rate",
+    "overhead": "Overhead %",
+    "margin": "Desired margin % (on price)",
+    "calc": "Calculate price",
+    "labor": "Labour",
+    "production": "Production cost",
+    "overheadAmt": "Overhead",
+    "floor": "Break-even floor",
+    "price": "Suggested price",
+    "profit": "Profit per sale",
+    "verdict": {
+      "low": "Tight — consider raising the margin.",
+      "fair": "Reasonable margin.",
+      "healthy": "Healthy margin. Ship it.",
+      "bad": "Below cost — never quote this."
+    },
+    "charm": "Charm ending",
+    "charmDown": "Charm (.90/.95/.99)",
+    "charmUp": "Round up to next unit"
+  },
+  "target": {
+    "heading": "What rate gets you there?",
+    "income": "Monthly take-home target",
+    "hoursWeek": "Billable hours / week",
+    "overhead": "Overhead % on labour",
+    "calc": "Find my minimum rate",
+    "rate": "Minimum hourly rate",
+    "hoursMonth": "Hours / month",
+    "note": "Ceiling-based: assumes every billed hour carries its share of overhead."
+  },
+  "anchor": {
+    "heading": "Anchor on value, not hours",
+    "median": "Median market price",
+    "multiplier": "Perceived-value multiplier",
+    "calc": "Compute anchor",
+    "result": "Value-anchored price",
+    "hint": "1× = market parity · 2–3× = premium positioning"
+  },
+  "saved": {
+    "title": "Saved scenarios",
+    "empty": "Nothing saved yet — run a calculation and hit save.",
+    "save": "Save scenario",
+    "delete": "Delete",
+    "export": "Export JSON",
+    "import": "Import JSON"
+  },
+  "err": {
+    "required": "Fill in the required fields.",
+    "noResult": "Those numbers don't compute — check the values."
+  },
+  "footer": {
+    "privacy": "Private by design — no account, no server, no tracking.",
+    "source": "Source",
+    "built": "Built by"
+  },
+  "lang": {
+    "en": "English",
+    "pt-BR": "Português (BR)"
+  }
 }
